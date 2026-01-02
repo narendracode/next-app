@@ -102,12 +102,6 @@ bun dev
 First, run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
 bun dev
 ```
 
@@ -116,6 +110,58 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Docker
+
+### Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/) installed on your machine
+- Create `.env.production.sample` file with your production environment variables
+
+### Build Docker Image
+
+```bash
+docker build -t next-app .
+```
+
+### Run Docker Container
+
+```bash
+docker run -p 3000:3000 next-app
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+### Run with Environment Variables
+
+```bash
+docker run -p 3000:3000 \
+  -e NEXT_PUBLIC_BASE_URL=http://localhost:3000 \
+  next-app
+```
+
+### Run in Detached Mode
+
+```bash
+# Start container in background
+docker run -d -p 3000:3000 --name next-app-container next-app
+
+# View logs
+docker logs -f next-app-container
+
+# Stop container
+docker stop next-app-container
+
+# Remove container
+docker rm next-app-container
+```
+
+### Build for Production with Custom Tag
+
+```bash
+docker build -t next-app:production .
+docker run -p 3000:3000 next-app:production
+```
 
 ## Learn More
 
